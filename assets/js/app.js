@@ -1,0 +1,1035 @@
+/* =========================================================
+   시동월드 — Sidong World
+   라디오(LP 플레이어) · 방명록 · 작은 연출들
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ── 작은 도구들 ─────────────────────────────────────── */
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) {
+    return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var h = Math.floor(sec / 3600);
+    var m = Math.floor((sec % 3600) / 60);
+    var s = sec % 60;
+    if (h > 0) return h + ':' + pad2(m) + ':' + pad2(s);
+    return m + ':' + pad2(s);
+  }
+
+  function readStore(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function writeStore(key, val) {
+    try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
+  }
+  function readJSON(key, fallback) {
+    var raw = readStore(key);
+    if (!raw) return fallback;
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed == null ? fallback : parsed;
+    } catch (e) { return fallback; }
+  }
+
+  var toastTimer = null;
+  function toast(message) {
+    var box = $('#toast');
+    if (!box) return;
+    box.textContent = message;
+    box.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      box.classList.remove('is-on');
+    }, 2600);
+  }
+
+  /* ── 헤더 · 모바일 메뉴 ──────────────────────────────── */
+  (function header() {
+    var el = $('.site-header');
+    var toggle = $('#nav-toggle');
+    var nav = $('#nav');
+    if (!el) return;
+
+    function onScroll() {
+      if (window.scrollY > 18) el.classList.add('is-scrolled');
+      else el.classList.remove('is-scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (!toggle || !nav) return;
+    var label = toggle.querySelector('.visually-hidden');
+
+    function closeNav() {
+      nav.classList.remove('is-open');
+      el.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      if (label) label.textContent = '메뉴 열기';
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      el.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? '메뉴 닫기' : '메뉴 열기';
+    });
+
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') closeNav();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 860) closeNav();
+    });
+  })();
+
+  /* ── 히어로의 '라디오 켜기' ───────────────────────────── */
+  (function heroPlay() {
+    var btn = $('#hero-play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (typeof window.sidongRadioPlay === 'function') window.sidongRadioPlay();
+    });
+  })();
+
+  /* ── 히어로 시계 ─────────────────────────────────────── */
+  (function heroClock() {
+    var el = $('#hero-clock');
+    if (!el) return;
+    var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function partOfDay(h) {
+      if (h < 5) return '새벽';
+      if (h < 9) return '아침';
+      if (h < 12) return '오전';
+      if (h < 14) return '점심';
+      if (h < 18) return '오후';
+      if (h < 21) return '저녁';
+      return '밤';
+    }
+
+    function tick() {
+      var d = new Date();
+      var h = d.getHours();
+      var m = d.getMinutes();
+      var h12 = h % 12 === 0 ? 12 : h % 12;
+      el.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' +
+        DAYS[d.getDay()] + '요일 · ' + partOfDay(h) + ' ' + h12 + '시' +
+        (m ? ' ' + m + '분' : '') + ' — 라디오를 켜기 좋은 시간';
+    }
+    tick();
+    window.setInterval(tick, 30000);
+  })();
+
+  /* ── 눈 내리는 배경 ─────────────────────────────────── */
+  (function snow() {
+    var canvas = $('#snow');
+    if (!canvas) return;
+    var ctx = canvas.getContext ? canvas.getContext('2d') : null;
+    if (!ctx) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced && reduced.matches) return;
+
+    var flakes = [];
+    var w = 0, h = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var raf = null;
+
+    function newFlake(anywhere) {
+      var r = Math.random() * 1.4 + 0.5;
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -12,
+        r: r,
+        vy: r * 0.24 + 0.14,
+        vx: (Math.random() - 0.5) * 0.22,
+        drift: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.4 + 0.2
+      };
+    }
+
+    function build() {
+      var count = Math.min(70, Math.max(18, Math.round(w / 22)));
+      flakes = [];
+      for (var i = 0; i < count; i++) flakes.push(newFlake(true));
+    }
+
+    function resize() {
+      w = canvas.clientWidth || window.innerWidth;
+      h = canvas.clientHeight || window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.drift += 0.008;
+        f.x += f.vx + Math.sin(f.drift) * 0.22;
+        f.y += f.vy;
+
+        if (f.y > h + 10 || f.x < -24 || f.x > w + 24) {
+          flakes[i] = newFlake(false);
+          flakes[i].x = Math.random() * w;
+          continue;
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,250,240,' + f.alpha.toFixed(2) + ')';
+        ctx.fill();
+      }
+      raf = window.requestAnimationFrame(draw);
+    }
+
+    function start() {
+      if (raf !== null) return;
+      raf = window.requestAnimationFrame(draw);
+    }
+    function stop() {
+      if (raf === null) return;
+      window.cancelAnimationFrame(raf);
+      raf = null;
+    }
+
+    resize();
+    start();
+
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 220);
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else start();
+    });
+  })();
+
+  /* ── 스크롤 등장 ─────────────────────────────────────── */
+  (function reveal() {
+    var items = $$('.reveal');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-hidden');
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 });
+
+    items.forEach(function (el) {
+      el.classList.add('is-hidden');
+      io.observe(el);
+    });
+  })();
+
+  /* ── 시동 라디오 ─────────────────────────────────────── */
+  (function radio() {
+    var tracksEl = $('#tracks');
+    if (!tracksEl) return;
+
+    /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
+    var tracks = [
+      {
+        id: 'Dg6Z_F0O30Q',
+        title: '그 시절 8090 감성 플레이리스트',
+        full: '[20분] 그 시절 8090 감성 플레이리스트',
+        meta: '20분 · 아날로그 발라드 · 시티팝 · 포크',
+        badge: '8090',
+        dur: '20:00',
+        kind: 'music',
+        thumb: 'thumb-8090.jpg'
+      },
+      {
+        id: 'YMbRnxFROCs',
+        title: '신나는 연말 크리스마스 캐롤',
+        full: '[1시간] 신나는 연말 크리스마스 캐롤 플레이리스트',
+        meta: '1시간 · 홀리데이 재즈 · 스윙 · 어쿠스틱 팝',
+        badge: '연말',
+        dur: '1:00:00',
+        kind: 'music',
+        thumb: 'thumb-carol.jpg'
+      },
+      {
+        id: '18ittdrZV9Y',
+        title: '2000년대 감성 겨울 발라드',
+        full: '[30분] 2000년대 감성 겨울 발라드 플레이리스트',
+        meta: '30분 · 눈 내리는 밤의 한국어 발라드 4곡',
+        badge: '발라드',
+        dur: '30:00',
+        kind: 'music',
+        thumb: 'thumb-ballad.jpg'
+      },
+      {
+        id: 'CyV5AP79DRY',
+        title: '겨울 카페 재즈 &amp; 로파이',
+        full: '[2시간] 겨울 카페 재즈 &amp; 로파이',
+        meta: '2시간 · 눈 오는 날의 카페 피아노',
+        badge: '카페',
+        dur: '2:00:00',
+        kind: 'music',
+        thumb: 'thumb-cafe.jpg'
+      },
+      {
+        id: '9Toke4Q9UGw',
+        title: '겨울 밤, 통기타 선율에 담긴 온기',
+        full: '[7080 감성 AI 음악] 겨울 밤, 통기타 선율에 담긴 온기 (가사 자막판)',
+        meta: '3:02 · 통기타 · 하모니카, 가사 자막판',
+        badge: '7080',
+        dur: '3:02',
+        kind: 'music',
+        thumb: 'thumb-f7080.jpg'
+      },
+      {
+        id: 'KyDArak6uFs',
+        title: '데미안',
+        full: '[3분 명작 요약] 데미안',
+        meta: '2:51 · 헤르만 헤세, 나레이션과 자막',
+        badge: '명작 요약',
+        dur: '2:51',
+        kind: 'story',
+        thumb: 'thumb-demian.jpg'
+      },
+      {
+        id: 'lRgNaWEnJkc',
+        title: '어린 왕자',
+        full: '[3분 명작 요약] 어린 왕자',
+        meta: '2:27 · 생텍쥐페리, 나레이션과 자막',
+        badge: '명작 요약',
+        dur: '2:27',
+        kind: 'story',
+        thumb: 'thumb-littleprince.jpg'
+      }
+    ];
+
+    var IMG = 'assets/img/';
+    var UI = {
+      player: $('#player'),
+      poster: $('#player-poster'),
+      posterImg: $('#poster-img'),
+      posterPlay: $('#poster-play'),
+      notice: $('#player-notice'),
+      nowState: $('#now-state'),
+      nowTitle: $('#now-title'),
+      nowMeta: $('#now-meta'),
+      vinylImg: $('#vinyl-img'),
+      seek: $('#seek'),
+      current: $('#time-current'),
+      total: $('#time-total'),
+      play: $('#play'),
+      prev: $('#prev'),
+      next: $('#next'),
+      volume: $('#volume'),
+      ytLink: $('#yt-link')
+    };
+
+    var currentIndex = 0;
+    var yt = null;
+    var apiRequested = false;
+    var playerReady = false;
+    var pendingPlay = false;
+    var startIntent = false;
+    var playing = false;
+    var ticker = null;
+    var seeking = false;
+    var fallbackTimer = null;
+    var VOLUME_KEY = 'sidongworld.volume';
+
+    /* 재생 목록 그리기 */
+    function renderTracks() {
+      var html = '';
+      tracks.forEach(function (t, i) {
+        html += '<li class="track" data-index="' + i + '">' +
+          '<button class="track__btn" type="button" data-index="' + i + '" aria-label="' +
+            t.title.replace(/&amp;/g, '&') + ' 듣기">' +
+            '<span class="track__num">' + pad2(i + 1) + '</span>' +
+            '<img class="track__thumb" src="' + IMG + t.thumb + '" alt="" width="92" height="52" loading="lazy" decoding="async">' +
+            '<span class="track__text">' +
+              '<span class="track__title">' +
+                (t.kind === 'story' ? '<span class="track__kind">명작 요약</span>' : '') +
+                t.title +
+              '</span>' +
+              '<span class="track__meta">' + t.meta + '</span>' +
+            '</span>' +
+            '<span class="track__dur">' + t.dur + '</span>' +
+            '<span class="track__eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
+          '</button>' +
+        '</li>';
+      });
+      tracksEl.innerHTML = html;
+
+      $$('.track__btn', tracksEl).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var i = parseInt(btn.getAttribute('data-index'), 10);
+          if (i === currentIndex) {
+            togglePlay();
+          } else {
+            selectTrack(i, true);
+          }
+        });
+      });
+    }
+
+    /* 지금 재생 중 표시 */
+    function paintNow() {
+      var t = tracks[currentIndex];
+      if (UI.nowTitle) UI.nowTitle.innerHTML = t.title;
+      if (UI.nowMeta) UI.nowMeta.textContent = t.meta;
+      if (UI.vinylImg) UI.vinylImg.src = IMG + t.thumb;
+      if (UI.posterImg) UI.posterImg.src = IMG + t.thumb;
+      if (UI.total) UI.total.textContent = t.dur;
+      if (UI.ytLink) UI.ytLink.href = 'https://youtu.be/' + t.id;
+      if (UI.posterPlay) UI.posterPlay.setAttribute('aria-label', t.title.replace(/&amp;/g, '&') + ' 재생');
+
+      $$('.track', tracksEl).forEach(function (li) {
+        var on = parseInt(li.getAttribute('data-index'), 10) === currentIndex;
+        li.classList.toggle('is-active', on);
+        var btn = $('.track__btn', li);
+        if (btn) {
+          var label = tracks[parseInt(li.getAttribute('data-index'), 10)].title.replace(/&amp;/g, '&');
+          btn.setAttribute('aria-label', label + (on && playing ? ' 일시정지' : ' 듣기'));
+        }
+      });
+      if (UI.current) UI.current.textContent = '0:00';
+      if (UI.seek) {
+        UI.seek.value = 0;
+        fillRange(UI.seek);
+      }
+    }
+
+    function setPlayUI(state) {
+      playing = state;
+      if (tracksEl) tracksEl.classList.toggle('is-playing', state);
+      if (!UI.player) return;
+      UI.player.classList.toggle('is-playing', state);
+      if (UI.play) {
+        UI.play.setAttribute('aria-pressed', state ? 'true' : 'false');
+        UI.play.setAttribute('aria-label', state ? '일시정지' : '재생');
+      }
+      if (UI.nowState) {
+        UI.nowState.textContent = state ? 'ON AIR' : (UI.player.classList.contains('is-started') ? 'PAUSED' : 'READY');
+      }
+      paintActiveLabels();
+    }
+
+    function paintActiveLabels() {
+      var t = tracks[currentIndex];
+      $$('.track', tracksEl).forEach(function (li) {
+        if (!li.classList.contains('is-active')) return;
+        var btn = $('.track__btn', li);
+        if (btn) btn.setAttribute('aria-label', t.title.replace(/&amp;/g, '&') + (playing ? ' 일시정지' : ' 듣기'));
+      });
+    }
+
+    function fillRange(el) {
+      if (!el) return;
+      var max = parseFloat(el.max) || 100;
+      var val = parseFloat(el.value) || 0;
+      var pct = max > 0 ? (val / max) * 100 : 0;
+      el.style.setProperty('--p', pct.toFixed(2) + '%');
+    }
+
+    function markStarted() {
+      startIntent = true;
+      if (UI.player && playerReady) UI.player.classList.add('is-started');
+      if (UI.nowState && !playing) UI.nowState.textContent = playerReady ? 'LOADING' : 'READY';
+    }
+
+    function showNotice(html) {
+      if (!UI.notice) return;
+      UI.notice.innerHTML = html;
+      UI.notice.hidden = false;
+    }
+    function hideNotice() {
+      if (!UI.notice) return;
+      UI.notice.hidden = true;
+      UI.notice.innerHTML = '';
+    }
+    function ytLinkHtml() {
+      return ' <a href="https://youtu.be/' + tracks[currentIndex].id + '" target="_blank" rel="noopener">유튜브에서 열기 ↗</a>';
+    }
+
+    /* 유튜브 IFrame API */
+    function ensureApi() {
+      if (apiRequested || typeof window === 'undefined') return;
+      apiRequested = true;
+      var tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = function () {
+        showNotice('유튜브 플레이어를 불러오지 못했어요. 잠시 뒤 다시 시도하거나' + ytLinkHtml());
+      };
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!window.YT || !window.YT.Player) return;
+      yt = new window.YT.Player('yt-player', {
+        videoId: tracks[currentIndex].id,
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          fs: 1,
+          iv_load_policy: 3
+        },
+        events: {
+          onReady: function () {
+            playerReady = true;
+            var saved = parseInt(readStore(VOLUME_KEY), 10);
+            var vol = isNaN(saved) ? 70 : Math.max(0, Math.min(100, saved));
+            if (yt && yt.setVolume) yt.setVolume(vol);
+            if (UI.volume) {
+              UI.volume.value = vol;
+              fillRange(UI.volume);
+            }
+            if (startIntent && UI.player) UI.player.classList.add('is-started');
+            if (pendingPlay) {
+              pendingPlay = false;
+              startPlayback();
+            }
+          },
+          onStateChange: function (e) {
+            var s = e.data;
+            if (s === 1) {
+              hideNotice();
+              markStarted();
+              setPlayUI(true);
+              startTicker();
+              updateTime();
+            } else if (s === 2) {
+              setPlayUI(false);
+              stopTicker();
+              updateTime();
+            } else if (s === 0) {
+              goNext();
+            } else if (s === 3) {
+              if (!playing && UI.nowState) UI.nowState.textContent = 'BUFFERING';
+            }
+          },
+          onError: function () {
+            stopTicker();
+            setPlayUI(false);
+            showNotice('이 영상은 사이트에서 바로 재생되지 않아요.' + ytLinkHtml());
+          }
+        }
+      });
+    };
+
+    function startPlayback() {
+      if (!playerReady || !yt || !yt.playVideo) {
+        pendingPlay = true;
+        ensureApi();
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = window.setTimeout(function () {
+          if (!playerReady) {
+            showNotice('유튜브 플레이어를 불러오는 데 시간이 걸리고 있어요.' + ytLinkHtml());
+          }
+        }, 9000);
+        return;
+      }
+      try { yt.playVideo(); } catch (e) { /* 플레이어 준비 전 */ }
+      armFallback();
+    }
+
+    function armFallback() {
+      window.clearTimeout(fallbackTimer);
+      fallbackTimer = window.setTimeout(function () {
+        if (!playing) {
+          showNotice('재생이 바로 시작되지 않으면 영상 화면의 재생 버튼을 한 번 눌러 주세요.' + ytLinkHtml());
+        }
+      }, 5000);
+    }
+
+    function togglePlay() {
+      if (!playerReady) {
+        markStarted();
+        startPlayback();
+        return;
+      }
+      if (playing) {
+        try { yt.pauseVideo(); } catch (e) {}
+        setPlayUI(false);
+        stopTicker();
+      } else {
+        startPlayback();
+      }
+    }
+
+    function selectTrack(i, autoplay) {
+      currentIndex = (i + tracks.length) % tracks.length;
+      var t = tracks[currentIndex];
+      hideNotice();
+      paintNow();
+      if (autoplay) markStarted();
+      if (playerReady && yt) {
+        try {
+          if (autoplay) {
+            yt.loadVideoById(t.id);
+            armFallback();
+          } else {
+            yt.cueVideoById(t.id);
+          }
+        } catch (e) {}
+      } else if (autoplay) {
+        pendingPlay = true;
+        ensureApi();
+      }
+      if (autoplay) startTicker();
+      setPlayUI(playing);
+    }
+
+    function goNext() {
+      selectTrack(currentIndex + 1, true);
+    }
+    function goPrev() {
+      selectTrack(currentIndex - 1, true);
+    }
+
+    /* 진행 시간 */
+    function startTicker() {
+      stopTicker();
+      ticker = window.setInterval(updateTime, 500);
+    }
+    function stopTicker() {
+      if (ticker !== null) {
+        window.clearInterval(ticker);
+        ticker = null;
+      }
+    }
+
+    function updateTime() {
+      if (!playerReady || !yt || !yt.getDuration) return;
+      var d = 0, c = 0;
+      try {
+        d = yt.getDuration() || 0;
+        c = yt.getCurrentTime() || 0;
+      } catch (e) { return; }
+      if (d > 0 && UI.total) UI.total.textContent = formatTime(d);
+      if (seeking) return;
+      if (UI.current) UI.current.textContent = formatTime(c);
+      if (UI.seek && d > 0) {
+        var v = Math.round((c / d) * 1000);
+        UI.seek.value = Math.max(0, Math.min(1000, v));
+        UI.seek.setAttribute('aria-valuetext', formatTime(c));
+        fillRange(UI.seek);
+      }
+    }
+
+    /* 이벤트 연결 */
+    if (UI.play) {
+      UI.play.addEventListener('click', function () {
+        if (!playing) markStarted();
+        togglePlay();
+      });
+    }
+    if (UI.posterPlay) {
+      UI.posterPlay.addEventListener('click', function () {
+        markStarted();
+        startPlayback();
+      });
+    }
+    if (UI.poster) {
+      UI.poster.addEventListener('click', function (e) {
+        if (e.target === UI.poster) {
+          markStarted();
+          startPlayback();
+        }
+      });
+    }
+    if (UI.prev) UI.prev.addEventListener('click', goPrev);
+    if (UI.next) UI.next.addEventListener('click', goNext);
+
+    if (UI.seek) {
+      UI.seek.addEventListener('input', function () {
+        seeking = true;
+        var d = 0;
+        try { d = (playerReady && yt.getDuration) ? yt.getDuration() : 0; } catch (e) {}
+        var c = d * (parseFloat(UI.seek.value) / 1000);
+        if (UI.current) UI.current.textContent = formatTime(c);
+        fillRange(UI.seek);
+      });
+      UI.seek.addEventListener('change', function () {
+        var d = 0;
+        try { d = (playerReady && yt.getDuration) ? yt.getDuration() : 0; } catch (e) {}
+        if (d > 0) {
+          try { yt.seekTo(d * (parseFloat(UI.seek.value) / 1000), true); } catch (e) {}
+        }
+        seeking = false;
+        updateTime();
+      });
+      UI.seek.addEventListener('pointerup', function () {
+        window.setTimeout(function () { seeking = false; }, 400);
+      });
+    }
+
+    if (UI.volume) {
+      var savedVol = parseInt(readStore(VOLUME_KEY), 10);
+      var vol = isNaN(savedVol) ? 70 : Math.max(0, Math.min(100, savedVol));
+      UI.volume.value = vol;
+      fillRange(UI.volume);
+      UI.volume.addEventListener('input', function () {
+        var v = parseFloat(UI.volume.value);
+        fillRange(UI.volume);
+        if (playerReady && yt && yt.setVolume) {
+          try { yt.setVolume(v); } catch (e) {}
+        }
+        writeStore(VOLUME_KEY, String(v));
+      });
+    }
+
+    /* 필터 */
+    $$('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var filter = chip.getAttribute('data-filter');
+        $$('.chip').forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        $$('.track', tracksEl).forEach(function (li) {
+          var i = parseInt(li.getAttribute('data-index'), 10);
+          var show = filter === 'all' || tracks[i].kind === filter;
+          li.hidden = !show;
+        });
+      });
+    });
+
+    /* 첫 화면 준비 */
+    renderTracks();
+    paintNow();
+    setPlayUI(false);
+    fillRange(UI.seek);
+    fillRange(UI.volume);
+
+    /* 히어로의 '라디오 켜기' 버튼과 연결 */
+    window.sidongRadioPlay = function () {
+      markStarted();
+      startPlayback();
+    };
+
+    /* 유튜브 API는 미리 불러 두어 첫 클릭에서 바로 재생되게 합니다. */
+    var idle = window.requestIdleCallback || function (fn) { return window.setTimeout(fn, 1400); };
+    idle(function () { ensureApi(); });
+
+    /* 접근성: 스페이스로 재생/정지 (플레이어 안에서만) */
+    if (UI.player) {
+      UI.player.addEventListener('keydown', function (e) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+    }
+  })();
+
+  /* ── 방명록 ─────────────────────────────────────────── */
+  (function guestbook() {
+    var form = $('#gb-form');
+    if (!form) return;
+
+    var listEl = $('#gb-list');
+    var totalEl = $('#gb-total');
+    var emptyEl = $('#gb-empty');
+    var errorEl = $('#gb-error');
+    var nameEl = $('#gb-name');
+    var textEl = $('#gb-text');
+    var countEl = $('#gb-count');
+    var moodsEl = $('#gb-moods');
+
+    var KEY = 'sidongworld.guestbook.v1';
+    var MINE_KEY = 'sidongworld.guestbook.mine.v1';
+    var NICK_KEY = 'sidongworld.nickname';
+    var MAX = 80;
+
+    /* 주인장의 첫 인사 — 방문자가 남긴 글이 아니므로 지울 수 없습니다. */
+    var seeds = [
+      {
+        id: 'seed-2',
+        name: '시동이',
+        mood: '🎧',
+        text: '오늘 저녁엔 8090 플레이리스트 어떠세요? LP 한 장 올려 두었어요.',
+        ts: Date.parse('2026-12-15T08:40:00+09:00'),
+        host: true
+      },
+      {
+        id: 'seed-1',
+        name: '시동이',
+        mood: '💜',
+        text: '불 끄지 않는 작은 라디오 방이에요. 자주 들러 주세요.',
+        ts: Date.parse('2026-12-14T21:30:00+09:00'),
+        host: true
+      }
+    ];
+
+    var selectedMood = '😊';
+    var memFallback = null;
+
+    function loadEntries() {
+      if (memFallback) return memFallback;
+      var arr = readJSON(KEY, []);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (e) {
+        return e && typeof e.text === 'string' && typeof e.name === 'string';
+      }).slice(0, 200);
+    }
+    function saveEntries(arr) {
+      if (!writeStore(KEY, JSON.stringify(arr))) {
+        memFallback = arr;
+        toast('브라우저 저장 공간을 쓸 수 없어 이번 방문에만 보여요.');
+      }
+    }
+    function loadMine() {
+      var arr = readJSON(MINE_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+    function saveMine(arr) {
+      writeStore(MINE_KEY, JSON.stringify(arr));
+    }
+
+    function timeLabel(ts) {
+      var now = Date.now();
+      var diff = Math.max(0, now - ts);
+      var min = Math.floor(diff / 60000);
+      if (min < 1) return '방금 전';
+      if (min < 60) return min + '분 전';
+      var hr = Math.floor(min / 60);
+      if (hr < 24) return hr + '시간 전';
+      var d = new Date(ts);
+      var sameYear = d.getFullYear() === new Date().getFullYear();
+      return (sameYear ? (d.getMonth() + 1) + '월 ' + d.getDate() + '일'
+                       : d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()));
+    }
+
+    function buildItem(entry, mine) {
+      var li = document.createElement('li');
+      li.className = 'gb__item';
+
+      var mood = document.createElement('span');
+      mood.className = 'gb__mood';
+      mood.setAttribute('aria-hidden', 'true');
+      mood.textContent = entry.mood || '💜';
+
+      var body = document.createElement('div');
+      body.className = 'gb__body';
+
+      var top = document.createElement('div');
+      top.className = 'gb__top';
+
+      var name = document.createElement('span');
+      name.className = 'gb__name';
+      name.textContent = entry.name;
+      top.appendChild(name);
+
+      if (entry.host) {
+        var host = document.createElement('span');
+        host.className = 'gb__host';
+        host.textContent = '주인장';
+        top.appendChild(host);
+      }
+
+      var time = document.createElement('span');
+      time.className = 'gb__time';
+      time.textContent = timeLabel(entry.ts);
+      top.appendChild(time);
+
+      var text = document.createElement('p');
+      text.className = 'gb__text';
+      text.textContent = entry.text;
+
+      body.appendChild(top);
+      body.appendChild(text);
+
+      if (mine) {
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'gb__del';
+        del.textContent = '내 글 삭제';
+        del.addEventListener('click', function () {
+          if (!window.confirm('이 한마디를 지울까요?')) return;
+          var rest = loadEntries().filter(function (e) { return e.id !== entry.id; });
+          saveEntries(rest);
+          saveMine(loadMine().filter(function (id) { return id !== entry.id; }));
+          render();
+          toast('한마디를 지웠어요');
+        });
+        body.appendChild(del);
+      }
+
+      li.appendChild(mood);
+      li.appendChild(body);
+      return li;
+    }
+
+    function render() {
+      if (!listEl) return;
+      var entries = loadEntries();
+      var mine = loadMine();
+      var all = entries.concat(seeds);
+      all.sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+
+      listEl.innerHTML = '';
+      all.forEach(function (entry) {
+        listEl.appendChild(buildItem(entry, mine.indexOf(entry.id) !== -1));
+      });
+
+      if (totalEl) totalEl.textContent = String(all.length);
+      if (emptyEl) emptyEl.hidden = all.length > 0;
+    }
+
+    /* 기분 이모지 */
+    if (moodsEl) {
+      var moodBtns = $$('.mood', moodsEl);
+      moodBtns.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          selectedMood = btn.getAttribute('data-mood') || '💜';
+          moodBtns.forEach(function (b) {
+            b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+          });
+        });
+        btn.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = moodBtns[(idx + 1) % moodBtns.length];
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = moodBtns[(idx - 1 + moodBtns.length) % moodBtns.length];
+          if (next) {
+            e.preventDefault();
+            next.focus();
+            next.click();
+          }
+        });
+      });
+    }
+
+    if (textEl && countEl) {
+      textEl.addEventListener('input', function () {
+        if (textEl.value.length > MAX) textEl.value = textEl.value.slice(0, MAX);
+        countEl.textContent = String(textEl.value.length);
+      });
+    }
+
+    var savedNick = readStore(NICK_KEY);
+    if (savedNick && nameEl) nameEl.value = savedNick;
+
+    function showError(msg) {
+      if (!errorEl) return;
+      if (!msg) {
+        errorEl.hidden = true;
+        errorEl.textContent = '';
+        return;
+      }
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showError('');
+
+      var name = (nameEl ? nameEl.value : '').trim();
+      var text = (textEl ? textEl.value : '').trim();
+
+      if (!name) {
+        showError('닉네임을 적어 주세요.');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+      if (!text) {
+        showError('한마디를 적어 주세요.');
+        if (textEl) textEl.focus();
+        return;
+      }
+      if (text.length > MAX) text = text.slice(0, MAX);
+
+      var entry = {
+        id: 'g' + Date.now() + Math.floor(Math.random() * 1000),
+        name: name.slice(0, 12),
+        mood: selectedMood,
+        text: text,
+        ts: Date.now(),
+        host: false
+      };
+
+      var entries = loadEntries();
+      entries.unshift(entry);
+      saveEntries(entries.slice(0, 200));
+      saveMine(loadMine().concat([entry.id]));
+      writeStore(NICK_KEY, entry.name);
+
+      if (textEl) {
+        textEl.value = '';
+        if (countEl) countEl.textContent = '0';
+      }
+      render();
+      toast('방명록에 한마디 남겼어요 ' + entry.mood);
+
+      if (listEl && listEl.firstElementChild) {
+        listEl.scrollTop = 0;
+      }
+    });
+
+    render();
+  })();
+
+  /* ── 링크 복사 & 연도 ───────────────────────────────── */
+  (function footerBits() {
+    var yearEl = $('#year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    var shareBtn = $('#share');
+    if (!shareBtn) return;
+
+    function legacyCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    shareBtn.addEventListener('click', function () {
+      var url = window.location.href;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(function () {
+          toast('주소를 복사했어요');
+        }).catch(function () {
+          toast(legacyCopy(url) ? '주소를 복사했어요' : '주소를 복사하지 못했어요');
+        });
+        return;
+      }
+      toast(legacyCopy(url) ? '주소를 복사했어요' : '주소를 복사하지 못했어요');
+    });
+  })();
+
+})();

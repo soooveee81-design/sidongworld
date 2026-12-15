@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시동월드 | 8090·겨울 감성 라디오 &amp; 크리에이터 허브</title>
+<meta name="description" content="비 오는 LP 카페, 골목길 노을, 심야 라디오. 시동월드에서 8090·겨울 감성 음악과 3분 명작 요약을 듣고, 유튜브·블로그·스마트스토어로 이어지세요.">
+<meta name="author" content="시동이의 작은 세상">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0912">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시동월드">
+<meta property="og:title" content="시동월드 | 8090·겨울 감성 라디오 &amp; 크리에이터 허브">
+<meta property="og:description" content="그 시절의 온도를 담은 음악과 이야기가 있는 곳. LP 플레이어로 재생하고, 방명록에 한마디 남겨 주세요.">
+<meta property="og:url" content="https://soooveee81-design.github.io/sidongworld/">
+<meta property="og:image" content="https://soooveee81-design.github.io/sidongworld/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="눈 내리는 겨울 저녁, 시동월드">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://soooveee81-design.github.io/sidongworld/">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "시동월드",
+  "alternateName": "Sidong World",
+  "url": "https://soooveee81-design.github.io/sidongworld/",
+  "description": "8090 레트로·겨울 감성 라디오와 크리에이터 허브",
+  "inLanguage": "ko",
+  "sameAs": [
+    "https://www.youtube.com/@sidong_world",
+    "https://blog.naver.com/auuuau"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+<canvas id="snow" class="snow" aria-hidden="true"></canvas>
+
+<header class="site-header" id="top">
+  <div class="wrap header__inner">
+    <a class="brand" href="#top" aria-label="시동월드 처음으로">
+      <img class="brand__mark" src="assets/img/favicon-64.png" width="38" height="38" alt="">
+      <span class="brand__text">
+        <strong>시동월드</strong>
+        <small>Sidong World</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#radio">라디오</a>
+      <a href="#hub">채널</a>
+      <a href="#about">소개</a>
+      <a href="#guestbook">방명록</a>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--ghost btn--sm header__cta" href="https://www.youtube.com/@sidong_world" target="_blank" rel="noopener">
+        유튜브 <span aria-hidden="true">↗</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="visually-hidden">메뉴 열기</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__bg">
+      <img src="assets/img/hero-bg.jpg"
+           srcset="assets/img/hero-bg-sm.jpg 960w, assets/img/hero-bg.jpg 1920w"
+           sizes="100vw" width="1920" height="1080" fetchpriority="high"
+           alt="눈 내리는 창가 너머로 달이 뜬 겨울 저녁, 따뜻한 스탠드 불빛이 비치는 책상">
+    </div>
+    <div class="hero__veil"></div>
+
+    <div class="wrap hero__inner">
+      <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span> 8090 · 겨울 감성 아지트</p>
+      <h1 class="hero__title" id="hero-title">
+        시동월드
+        <span class="hero__title-sub">Sidong World</span>
+      </h1>
+      <p class="hero__lede">
+        비 오는 LP 카페, 골목길 노을, 심야 라디오.<br>
+        그 시절의 온도를 담은 음악과 이야기가 있는 곳.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#radio" id="hero-play">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+          라디오 켜기
+        </a>
+        <a class="btn btn--ghost" href="#hub">채널 둘러보기</a>
+      </div>
+      <ul class="hero__notes">
+        <li>매일 저녁 새 음악</li>
+        <li>3분 명작 요약</li>
+        <li>2시간 겨울 카페</li>
+      </ul>
+      <p class="hero__clock" id="hero-clock"></p>
+    </div>
+
+    <a class="hero__scroll" href="#radio" aria-hidden="true" tabindex="-1"><span>SCROLL</span></a>
+  </section>
+
+  <!-- ── RADIO ────────────────────────────────────────────── -->
+  <section class="section" id="radio" aria-labelledby="radio-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Sidong Radio</p>
+        <h2 class="section__title" id="radio-title">시동 라디오</h2>
+        <p class="section__desc">LP 한 장 올려 두고 창밖을 봐요. 재생하면 유튜브 채널의 음악이 흘러나옵니다.</p>
+      </header>
+
+      <div class="player reveal" id="player" role="group" aria-label="시동 라디오 플레이어">
+        <div class="player__screen">
+          <div id="yt-player" class="player__frame"></div>
+
+          <div class="player__poster" id="player-poster">
+            <img class="poster__img" id="poster-img" src="assets/img/thumb-8090.jpg" width="720" height="405" alt="">
+            <button class="poster__btn" id="poster-play" type="button" aria-label="라디오 재생">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+            </button>
+          </div>
+
+          <p class="player__notice" id="player-notice" hidden></p>
+        </div>
+
+        <div class="player__panel">
+          <div class="now">
+            <div class="turntable">
+              <div class="vinyl" id="vinyl" aria-hidden="true">
+                <div class="vinyl__label">
+                  <img id="vinyl-img" src="assets/img/thumb-8090.jpg" width="120" height="120" alt="">
+                </div>
+              </div>
+              <div class="tonearm" aria-hidden="true"></div>
+            </div>
+            <div class="now__text">
+              <p class="now__state" id="now-state">READY</p>
+              <h3 class="now__title" id="now-title" aria-live="polite">그 시절 8090 감성 플레이리스트</h3>
+              <p class="now__meta" id="now-meta">20분 · 아날로그 발라드 · 시티팝 · 포크</p>
+            </div>
+          </div>
+
+          <div class="seek">
+            <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치" aria-valuetext="0:00">
+            <div class="seek__times">
+              <span id="time-current">0:00</span>
+              <span id="time-total">20:00</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="controls__main">
+              <button class="ctl" id="prev" type="button" aria-label="이전 곡">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.2v14H6zM20 5.2 9.6 12 20 18.8z"/></svg>
+              </button>
+              <button class="ctl ctl--play" id="play" type="button" aria-label="재생" aria-pressed="false">
+                <svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14Z"/></svg>
+                <svg class="ico ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>
+              </button>
+              <button class="ctl" id="next" type="button" aria-label="다음 곡">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM4 5.2 14.4 12 4 18.8z"/></svg>
+              </button>
+            </div>
+
+            <div class="volume">
+              <svg class="ico volume__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7Zm-2-7.4v2.1a6.5 6.5 0 0 1 0 10.6v2.1a8.5 8.5 0 0 0 0-14.8Z"/></svg>
+              <input type="range" id="volume" min="0" max="100" step="1" value="70" aria-label="음량">
+            </div>
+
+            <a class="controls__link" id="yt-link" href="https://youtu.be/Dg6Z_F0O30Q" target="_blank" rel="noopener">
+              유튜브 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="player__help">처음 재생할 때 유튜브 플레이어가 한 번 더 확인을 요청할 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="list-head reveal">
+        <div class="chips" role="group" aria-label="트랙 종류 고르기">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span>7</span></button>
+          <button class="chip" type="button" data-filter="music" aria-pressed="false">음악 <span>5</span></button>
+          <button class="chip" type="button" data-filter="story" aria-pressed="false">명작 요약 <span>2</span></button>
+        </div>
+        <p class="list-note">총 3시간 58분 · 모두 직접 만든 오리지널 음악</p>
+      </div>
+
+      <ol class="tracks reveal" id="tracks" aria-label="재생 목록"></ol>
+
+      <noscript>
+        <div class="noscript">
+          <p>재생 목록은 자바스크립트를 켜면 LP 플레이어에서 바로 들을 수 있어요. 유튜브에서도 들으실 수 있습니다.</p>
+          <ul>
+            <li><a href="https://youtu.be/Dg6Z_F0O30Q">[20분] 그 시절 8090 감성 플레이리스트</a></li>
+            <li><a href="https://youtu.be/YMbRnxFROCs">[1시간] 신나는 연말 크리스마스 캐롤 플레이리스트</a></li>
+            <li><a href="https://youtu.be/18ittdrZV9Y">[30분] 2000년대 감성 겨울 발라드 플레이리스트</a></li>
+            <li><a href="https://youtu.be/CyV5AP79DRY">[2시간] 겨울 카페 재즈 &amp; 로파이</a></li>
+            <li><a href="https://youtu.be/9Toke4Q9UGw">[7080 감성] 겨울 밤, 통기타 선율에 담긴 온기 (가사 자막판)</a></li>
+            <li><a href="https://youtu.be/KyDArak6uFs">[3분 명작 요약] 데미안</a></li>
+            <li><a href="https://youtu.be/lRgNaWEnJkc">[3분 명작 요약] 어린 왕자</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- ── HUB ──────────────────────────────────────────────── -->
+  <section class="section section--alt" id="hub" aria-labelledby="hub-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Where to go</p>
+        <h2 class="section__title" id="hub-title">시동월드 가는 길</h2>
+        <p class="section__desc">음악은 유튜브에, 이야기는 블로그에, 물건은 스마트스토어에 모아 두었어요.</p>
+      </header>
+
+      <div class="cards">
+        <a class="card reveal" href="https://www.youtube.com/@sidong_world" target="_blank" rel="noopener">
+          <span class="card__icon card__icon--red" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="4.5"/><path d="M10 8.8v6.4l5.4-3.2L10 8.8Z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="card__kicker">YouTube</span>
+          <h3 class="card__title">시동이의 작은 세상</h3>
+          <p class="card__desc">매일 저녁, 겨울 감성 음악과 3분 명작 요약을 새로 올려요.</p>
+          <span class="card__go">@sidong_world <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <a class="card reveal" href="https://blog.naver.com/auuuau" target="_blank" rel="noopener">
+          <span class="card__icon card__icon--green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.2 9.8a2.9 2.9 0 0 0-4-4L4 16v4Z"/><path d="m13.4 6.6 4 4"/><path d="M4 20h4"/></svg>
+          </span>
+          <span class="card__kicker">NAVER Blog</span>
+          <h3 class="card__title">키아라 작업실</h3>
+          <p class="card__desc">명작 이야기와 8090 감성 에세이를 글로 남기는 방.</p>
+          <span class="card__go">blog.naver.com/auuuau <span aria-hidden="true">↗</span></span>
+        </a>
+
+        <div class="card card--soon reveal" aria-disabled="true">
+          <span class="card__icon card__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 11.5h-11L5.5 8Z"/><path d="M9.2 8a2.8 2.8 0 0 1 5.6 0"/></svg>
+          </span>
+          <span class="card__kicker">Smart Store</span>
+          <h3 class="card__title">시동 <span class="pill">준비 중</span></h3>
+          <p class="card__desc">일본 구매대행 스마트스토어를 차리고 있어요. 문을 열면 이 자리에서 알려 드릴게요.</p>
+          <span class="card__go card__go--muted">Coming Soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ────────────────────────────────────────────── -->
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__inner reveal">
+      <img class="about__avatar" src="assets/img/sidong.jpg" width="520" height="520" alt="보랏빛 방 안 스탠드 불빛 아래 앉아 있는 시동이 캐릭터">
+      <div class="about__text">
+        <p class="eyebrow">Hello</p>
+        <h2 class="section__title" id="about-title">안녕하세요, 시동이예요.</h2>
+        <p>8090 레트로와 겨울 감성을 모아 두고 싶어서 작은 아지트를 만들었어요. 음악은 한 곡 한 곡 새로 만들고, 명작은 3분으로 줄여 읽어 드려요.</p>
+        <p>불 끄지 않는 라디오처럼, 문은 늘 열어 둘게요. 잠깐 쉬어 가세요.</p>
+        <p class="about__sig">— 시동이의 작은 세상</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GUESTBOOK ────────────────────────────────────────── -->
+  <section class="section" id="guestbook" aria-labelledby="gb-title">
+    <div class="wrap">
+      <header class="section__head reveal">
+        <p class="eyebrow">Guestbook</p>
+        <h2 class="section__title" id="gb-title">방명록</h2>
+        <p class="section__desc">한 줄이면 충분해요. 오늘의 기분을 남겨 주세요.</p>
+      </header>
+
+      <div class="gb">
+        <!--
+          방명록 저장 안내
+          ─────────────────────────────────────────────────────────────
+          지금은 방문자 브라우저(localStorage)에만 저장됩니다. 모든 방문자가
+          같은 방명록을 보게 하려면 아래 두 곳만 바꾸면 됩니다.
+            1) assets/js/app.js 의 GuestbookStore.load / save
+            2) 저장소 주소(예: Google Apps Script 웹앱, Firebase Firestore REST)
+          자세한 방법은 README.md 의 '방명록을 모두에게 공유하기'를 보세요.
+        -->
+        <form class="gb__form reveal" id="gb-form" novalidate>
+          <h3 class="gb__form-title">한마디 남기기</h3>
+
+          <div class="field">
+            <label for="gb-name">닉네임</label>
+            <input id="gb-name" name="name" type="text" maxlength="12" required
+                   autocomplete="nickname" placeholder="예: 겨울나그네">
+          </div>
+
+          <fieldset class="moods">
+            <legend>오늘의 기분</legend>
+            <div class="moods__grid" id="gb-moods" role="radiogroup" aria-label="오늘의 기분 고르기">
+              <button class="mood" type="button" role="radio" aria-checked="true"  data-mood="😊" aria-label="기분 좋음"><span aria-hidden="true">😊</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="💜" aria-label="포근함"><span aria-hidden="true">💜</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="🎧" aria-label="음악과 함께"><span aria-hidden="true">🎧</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="☕" aria-label="커피 한 잔"><span aria-hidden="true">☕</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="❄️" aria-label="겨울 감성"><span aria-hidden="true">❄️</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="🌙" aria-label="늦은 밤"><span aria-hidden="true">🌙</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="✨" aria-label="설렘"><span aria-hidden="true">✨</span></button>
+              <button class="mood" type="button" role="radio" aria-checked="false" data-mood="🍂" aria-label="그 시절 생각"><span aria-hidden="true">🍂</span></button>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="gb-text">한마디</label>
+            <textarea id="gb-text" name="text" rows="3" maxlength="80" required
+                      placeholder="오늘 이 방에 남기고 싶은 한 줄"></textarea>
+            <p class="counter"><span id="gb-count">0</span> / 80</p>
+          </div>
+
+          <div class="gb__submit">
+            <button class="btn btn--primary" type="submit">한마디 남기기</button>
+            <p class="gb__hint">지금은 이 브라우저에만 저장돼요.</p>
+          </div>
+          <p class="gb__error" id="gb-error" role="alert" hidden></p>
+        </form>
+
+        <div class="gb__list-wrap reveal">
+          <div class="gb__list-head">
+            <h3>남겨 주신 한마디</h3>
+            <span class="gb__total" id="gb-total">0</span>
+          </div>
+          <ul class="gb__list" id="gb-list"></ul>
+          <p class="gb__empty" id="gb-empty" hidden>아직 한마디가 없어요. 첫 번째로 남겨 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/img/favicon-64.png" width="36" height="36" alt="">
+      <p>
+        <strong>시동월드</strong>
+        <span>8090·겨울 감성 라디오 &amp; 크리에이터 허브</span>
+      </p>
+    </div>
+    <nav class="footer__nav" aria-label="바닥글 메뉴">
+      <a href="https://www.youtube.com/@sidong_world" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://blog.naver.com/auuuau" target="_blank" rel="noopener">블로그</a>
+      <a href="#guestbook">방명록</a>
+      <a href="#top">맨 위로 ↑</a>
+    </nav>
+    <div class="footer__meta">
+      <button class="linkbtn" id="share" type="button">링크 복사</button>
+      <p>© <span id="year">2026</span> 시동월드 · 음악과 영상은 유튜브 채널에서 재생됩니다.</p>
+    </div>
+  </div>
+</footer>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
