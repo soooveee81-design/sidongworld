@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'J_dRp-Vk1bQ',
+        title: '오늘도 살아낸 너에게',
+        full: '오늘도 살아낸 너에게 | 90년대 감성 발라드',
+        meta: '2:44 · 오리지널 90s 발라드, 가사 자막',
+        badge: '위로',
+        dur: '2:44',
+        kind: 'music',
+        thumb: 'track-today-survived.jpg'
+      },
+      {
         id: 'ghZ5DztqwkA',
         title: 'SUMMER FEVER (한여름의 우리)',
         full: 'SUMMER FEVER (한여름의 우리) | Oh La La La, Summer!',
