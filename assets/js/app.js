@@ -254,6 +254,36 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: '6b4vln_7pu0',
+        title: '이효석 〈메밀꽃 필 무렵〉',
+        full: '[오디오북] 이효석 〈메밀꽃 필 무렵〉 낭독 · 달빛 아래 듣는 한국 단편소설 (자막)',
+        meta: '1:17 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '1:17',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-meomil.jpg'
+      },
+      {
+        id: 'L8A6U3SQE30',
+        title: '어린 왕자 — 사막여우의 비밀',
+        full: '[오디오북] 어린 왕자 — 사막여우의 비밀 낭독 · 가장 중요한 것은 눈에 보이지 않아 (자막)',
+        meta: '1:58 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '1:58',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-prince-fox.jpg'
+      },
+      {
+        id: 'GlpCfZUc73c',
+        title: '윤동주 〈서시〉 · 〈별 헤는 밤〉',
+        full: '[오디오북] 윤동주 〈서시〉 · 〈별 헤는 밤〉 시 낭독 · 잠들기 전 듣는 한국 명시 (자막)',
+        meta: '3:02 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '3:02',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-yoondongju.jpg'
+      },
+      {
         id: '3uhXSO6AH5s',
         title: '그래도, 오늘',
         full: '[90년대 감성 AI 발라드] 그래도, 오늘 | 지친 밤에 듣는 위로의 노래',
@@ -410,6 +440,7 @@
             '<span class="track__text">' +
               '<span class="track__title">' +
                 (t.kind === 'story' ? '<span class="track__kind">명작 요약</span>' : '') +
+                (t.kind === 'narr' ? '<span class="track__kind">낭독</span>' : '') +
                 t.title +
               '</span>' +
               '<span class="track__meta">' + t.meta + '</span>' +
