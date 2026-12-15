@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'ghZ5DztqwkA',
+        title: 'SUMMER FEVER (한여름의 우리)',
+        full: 'SUMMER FEVER (한여름의 우리) | Oh La La La, Summer!',
+        meta: '3:00 · 90s 유로댄스 · 여름 댄스곡, 가사 자막',
+        badge: '여름',
+        dur: '3:00',
+        kind: 'music',
+        thumb: 'track-summer-fever.jpg'
+      },
+      {
         id: 'K26CwYrWt-U',
         title: '어두운 벚꽃, 새벽 두 시',
         full: '[새벽 감성 AI 음악] 어두운 벚꽃, 새벽 두 시',
