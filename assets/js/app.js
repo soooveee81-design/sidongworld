@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: '3uhXSO6AH5s',
+        title: '그래도, 오늘',
+        full: '[90년대 감성 AI 발라드] 그래도, 오늘 | 지친 밤에 듣는 위로의 노래',
+        meta: '3:00 · 오리지널 90s 발라드, 가사 자막',
+        badge: '감성',
+        dur: '3:00',
+        kind: 'music',
+        thumb: 'track-comfort-today.jpg'
+      },
+      {
         id: 'J_dRp-Vk1bQ',
         title: '오늘도 살아낸 너에게',
         full: '오늘도 살아낸 너에게 | 90년대 감성 발라드',
