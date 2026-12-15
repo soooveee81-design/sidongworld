@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'K26CwYrWt-U',
+        title: '어두운 벚꽃, 새벽 두 시',
+        full: '[새벽 감성 AI 음악] 어두운 벚꽃, 새벽 두 시',
+        meta: '3:02 · 오리지널 R&B 발라드, 가사 자막',
+        badge: '새벽',
+        dur: '3:02',
+        kind: 'music',
+        thumb: 'track-cherry-dawn.jpg'
+      },
+      {
         id: 'Dg6Z_F0O30Q',
         title: '그 시절 8090 감성 플레이리스트',
         full: '[20분] 그 시절 8090 감성 플레이리스트',
