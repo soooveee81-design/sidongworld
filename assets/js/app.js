@@ -294,6 +294,26 @@
         thumb: 'thumb-audiobook-christmas-gift.jpg'
       },
       {
+        id: 'pK5HZ-NN3O4',
+        title: '김소월 〈진달래꽃〉 · 〈산유화〉 · 〈엄마야 누나야〉',
+        full: '[오디오북] 김소월 〈진달래꽃〉 · 〈산유화〉 · 〈엄마야 누나야〉 시 낭독 · 한국 서정시 모음 (자막)',
+        meta: '1:28 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '1:28',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-kimso-wol.jpg'
+      },
+      {
+        id: 'WCmZtCD0LAE',
+        title: '안데르센 《성냥팔이 소녀》',
+        full: '[오디오북] 안데르센 《성냥팔이 소녀》 낭독 · 겨울밤에 듣는 세계 명작 동화 (자막)',
+        meta: '2:04 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '2:04',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-match-girl.jpg'
+      },
+      {
         id: '3uhXSO6AH5s',
         title: '그래도, 오늘',
         full: '[90년대 감성 AI 발라드] 그래도, 오늘 | 지친 밤에 듣는 위로의 노래',
