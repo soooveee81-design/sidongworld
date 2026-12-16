@@ -284,6 +284,16 @@
         thumb: 'thumb-audiobook-yoondongju.jpg'
       },
       {
+        id: 'u2C5JRX8RVI',
+        title: '오 헨리 《크리스마스 선물》',
+        full: '[오디오북] 오 헨리 《크리스마스 선물》 낭독 · 연말에 듣는 따뜻한 단편소설 (자막)',
+        meta: '2:21 · 최수빈 낭독 · 한국어 자막',
+        badge: '낭독',
+        dur: '2:21',
+        kind: 'narr',
+        thumb: 'thumb-audiobook-christmas-gift.jpg'
+      },
+      {
         id: '3uhXSO6AH5s',
         title: '그래도, 오늘',
         full: '[90년대 감성 AI 발라드] 그래도, 오늘 | 지친 밤에 듣는 위로의 노래',
