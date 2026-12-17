@@ -257,9 +257,9 @@
         id: '9g1esL7Et7U',
         title: '나홀로 탱고',
         full: '[탱고] 나홀로 탱고 | 혼자 추는 밤의 탱고 · 강동구 밤거리 오리지널 창작곡 (가사 자막)',
-        meta: '3:03 · 오리지널 창작 탱고, 가사 자막',
+        meta: '3:02 · 오리지널 창작 탱고, 가사 자막',
         badge: '탱고',
-        dur: '3:03',
+        dur: '3:02',
         kind: 'music',
         thumb: 'track-tango-alone.jpg'
       },
