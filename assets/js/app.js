@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'a_ySzdtmMsY',
+        title: '90년대 감성 카페 팝송 1시간',
+        full: '90년대 감성 카페 팝송 1시간 | 따뜻한 어쿠스틱·포크·R&B 발라드 18곡 (90s Cafe Pop)',
+        meta: '1:03:11 · 90s 카페 팝 18곡 · 어쿠스틱·포크·R&B 발라드',
+        badge: '카페팝',
+        dur: '1:03:11',
+        kind: 'music',
+        thumb: 'track-cafe-pop-90s.jpg'
+      },
+      {
         id: '_dHad4EF4no',
         title: '비 오는 밤 수면음악',
         full: '[10분 수면음악] 비 오는 밤 잠 잘 오는 음악 · 빗소리와 잔잔한 피아노',
