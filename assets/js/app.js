@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'OtRy0rZmQhc',
+        title: '2000년대 감성 카페 팝송 1시간',
+        full: '2000년대 감성 카페 팝송 1시간 | 어쿠스틱 팝·소프트 R&B·인디 포크 21곡 (2000s Cafe Pop)',
+        meta: '1:01:09 · 2000s 카페 팝 21곡 · 어쿠스틱·소프트 R&B·인디 포크',
+        badge: '카페팝',
+        dur: '1:01:09',
+        kind: 'music',
+        thumb: 'track-cafe-pop-2000s.jpg'
+      },
+      {
         id: 'a_ySzdtmMsY',
         title: '90년대 감성 카페 팝송 1시간',
         full: '90년대 감성 카페 팝송 1시간 | 따뜻한 어쿠스틱·포크·R&B 발라드 18곡 (90s Cafe Pop)',
