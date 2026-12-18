@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'vIO6TUWEH2E',
+        title: '크리스마스 카페 밝은 BGM 1시간',
+        full: '🎄 크리스마스 카페 BGM 1시간 | 포근한 어쿠스틱 재즈·캐럴 감성 연주곡 21곡 (보컬 없는 밝은 BGM)',
+        meta: '1:01:04 · 크리스마스 카페 연주곡 21곡 · 어쿠스틱 재즈·보사노바·왈츠',
+        badge: '크리스마스',
+        dur: '1:01:04',
+        kind: 'music',
+        thumb: 'track-xmas-cafe-bgm.jpg'
+      },
+      {
         id: 'OtRy0rZmQhc',
         title: '2000년대 감성 카페 팝송 1시간',
         full: '2000년대 감성 카페 팝송 1시간 | 어쿠스틱 팝·소프트 R&B·인디 포크 21곡 (2000s Cafe Pop)',
