@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'LanGyY2ek6E',
+        title: '새벽 운전 40분 시티팝 &amp; 감성 가요',
+        full: '새벽 운전 40분 | 몽환 시티팝 & 감성 가요 14곡 (새벽 강변북로 드라이브 플레이리스트)',
+        meta: '43:04 · 새벽 강변북로 시티팝·감성 가요 14곡',
+        badge: '시티팝',
+        dur: '43:04',
+        kind: 'music',
+        thumb: 'track-dawn-drive-citypop.jpg'
+      },
+      {
         id: 'vIO6TUWEH2E',
         title: '크리스마스 카페 밝은 BGM 1시간',
         full: '🎄 크리스마스 카페 BGM 1시간 | 포근한 어쿠스틱 재즈·캐럴 감성 연주곡 21곡 (보컬 없는 밝은 BGM)',
