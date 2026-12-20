@@ -254,6 +254,26 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: '-TAMQJ6N-gs',
+        title: '그때의 우리에게',
+        full: '그때의 우리에게 - 90년대 감성 발라드 | 지나간 사랑이 그리운 날 듣는 노래',
+        meta: '4:08 · 오리지널 90s 발라드, 가사 자막',
+        badge: '발라드',
+        dur: '4:08',
+        kind: 'music',
+        thumb: 'track-to-us-back-then.jpg'
+      },
+      {
+        id: '8qHfBi5tZsM',
+        title: '크리스마스 이브, 설레는 사랑의 캐롤',
+        full: '크리스마스 이브, 설레는 사랑의 캐롤 | 90s 팝 디바 크리스마스 명곡',
+        meta: '3:30 · Under the Mistletoe Tonight · 90s 팝 디바 캐럴',
+        badge: '크리스마스',
+        dur: '3:30',
+        kind: 'music',
+        thumb: 'track-mistletoe-tonight.jpg'
+      },
+      {
         id: 'LanGyY2ek6E',
         title: '새벽 운전 40분 시티팝 &amp; 감성 가요',
         full: '새벽 운전 40분 | 몽환 시티팝 & 감성 가요 14곡 (새벽 강변북로 드라이브 플레이리스트)',
