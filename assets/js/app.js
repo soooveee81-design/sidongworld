@@ -254,6 +254,76 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'mSMWnqhWgBk',
+        title: '위대한 개츠비 | 녹색 불빛을 좇은 남자의 이야기',
+        full: '위대한 개츠비 | 녹색 불빛을 좇은 남자의 이야기, 피츠제럴드 소설 8분 요약',
+        meta: '8:14 · 피츠제럴드, 사랑과 환상의 비극 · 8분 문학 요약',
+        badge: '명작 요약',
+        dur: '8:14',
+        kind: 'story',
+        thumb: 'track-gatsby-summary.jpg'
+      },
+      {
+        id: 'JfRYhOTu0UE',
+        title: '이방인 | 태양 때문에 사람을 죽였다는 남자의 이야기',
+        full: '이방인 | 태양 때문에 사람을 죽였다는 남자의 이야기, 카뮈 소설 8분 요약',
+        meta: '7:59 · 카뮈, 부조리와 진실 · 8분 문학 요약',
+        badge: '명작 요약',
+        dur: '7:59',
+        kind: 'story',
+        thumb: 'track-etranger-summary.jpg'
+      },
+      {
+        id: '1K5O1dN59ys',
+        title: '노인과 바다 | 거대한 청새치와 싸운 노인의 이야기',
+        full: '노인과 바다 | 거대한 청새치와 싸운 노인의 이야기, 헤밍웨이 소설 7분 요약',
+        meta: '7:17 · 헤밍웨이, 청새치와의 사투 · 7분 문학 요약',
+        badge: '명작 요약',
+        dur: '7:17',
+        kind: 'story',
+        thumb: 'track-oldman-summary.jpg'
+      },
+      {
+        id: '-90jgUjtvPQ',
+        title: '죄와 벌 | 살인 후 무너진 청년의 이야기',
+        full: '죄와 벌 | 살인 후 무너진 청년의 이야기, 도스토옙스키 소설 8분 요약',
+        meta: '8:13 · 도스토옙스키, 양심의 심판 · 8분 문학 요약',
+        badge: '명작 요약',
+        dur: '8:13',
+        kind: 'story',
+        thumb: 'track-crime-punishment-summary.jpg'
+      },
+      {
+        id: 'Jlv2W9oIDyI',
+        title: '변신 | 어느 날 벌레가 된 남자의 이야기',
+        full: '변신 | 어느 날 벌레가 된 남자의 이야기, 카프카 소설 8분 요약',
+        meta: '7:50 · 카프카, 가족과 쓸모의 비극 · 8분 문학 요약',
+        badge: '명작 요약',
+        dur: '7:50',
+        kind: 'story',
+        thumb: 'track-metamorphosis-summary.jpg'
+      },
+      {
+        id: 'oe_MVuN5zgQ',
+        title: '[문학 요약] 데미안, 새는 알을 깨고 나온다',
+        full: '[문학 요약] 데미안, 새는 알을 깨고 나온다 | 헤르만 헤세 7분 요약',
+        meta: '7:29 · 헤르만 헤세, 내 안의 나를 만나는 시간 · 7분 문학 요약',
+        badge: '명작 요약',
+        dur: '7:29',
+        kind: 'story',
+        thumb: 'track-demian-summary.jpg'
+      },
+      {
+        id: '8hBhTAmohWw',
+        title: '크리스마스 선물 | 머리카락과 시계를 맞바꾼 부부의 이야기',
+        full: '크리스마스 선물 | 머리카락과 시계를 맞바꾼 부부의 이야기, 오 헨리 소설 8분 요약',
+        meta: '8:46 · 오 헨리, 머리카락과 시계를 맞바꾼 부부 · 8분 문학 요약',
+        badge: '명작 요약',
+        dur: '8:46',
+        kind: 'story',
+        thumb: 'track-christmas-gift-summary.jpg'
+      },
+      {
         id: '8rg5sAdkBHM',
         title: '90~2000년 그 시절로 돌아가는 감성 BGM 40분',
         full: '📻 90~2000년 그 시절로 돌아가고 싶은 감성 BGM 40분 | 겨울 드라마 OST·미니홈피·골목길 추억 연주곡 14곡',
