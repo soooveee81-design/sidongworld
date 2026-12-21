@@ -1005,6 +1005,10 @@ input[type="range"]::-moz-range-thumb{
   grid-template-columns:repeat(auto-fit, minmax(248px, 1fr));
   gap:1rem;
 }
+.cards--single{
+  grid-template-columns:minmax(0, 440px);
+  justify-content:center;
+}
 .card{
   position:relative;
   display:flex;
