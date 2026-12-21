@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: '9iiejTN3Gqo',
+        title: '겨울 카페 음악 40분 | 따뜻한 보사노바·재즈',
+        full: '☕ 겨울 카페 음악 40분 | 따뜻한 보사노바·어쿠스틱 재즈 연주곡 14곡 | 창가 카페 BGM',
+        meta: '41:52 · 보사노바·어쿠스틱 재즈 트리오·재즈 기타·피아노 & Rhodes 카페 연주곡 14곡',
+        badge: 'CAFE · JAZZ',
+        dur: '41:52',
+        kind: 'music',
+        thumb: 'track-winter-cafe-40m.jpg'
+      },
+      {
         id: 'mSMWnqhWgBk',
         title: '위대한 개츠비 | 녹색 불빛을 좇은 남자의 이야기',
         full: '위대한 개츠비 | 녹색 불빛을 좇은 남자의 이야기, 피츠제럴드 소설 8분 요약',
