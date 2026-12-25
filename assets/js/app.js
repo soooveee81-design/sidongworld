@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'Fy6pNAzVzRM',
+        title: '동화 OST 감성 카페 팝송 — 영화처럼 아름다운 45분',
+        full: '✨ 영화처럼 아름다운 동화 OST 감성 카페 팝송 45분 | 아이와 어른이 함께 듣는 14곡 (고음질)',
+        meta: '44:51 · Suno 유료 4곡 + 오리지널 10곡 · 그랜드 피아노·하프·첼레스타·스트링 팝송 14곡 · 92~106 BPM · 가사·번역 자막',
+        badge: '동화 OST · FAIRYTALE',
+        dur: '44:51',
+        kind: 'music',
+        thumb: 'track-disney-ost-paid4-45m.jpg'
+      },
+      {
         id: 'nnxwicGt33A',
         title: '동화 속 햇살 카페 — 디즈니 OST 감성 따뜻한 미디엄 팝송 45분',
         full: '☀️ 동화 속 햇살 카페 | 디즈니 OST 감성 따뜻한 미디엄 팝송 45분 (아이들과 함께 듣기 좋은 14곡)',
