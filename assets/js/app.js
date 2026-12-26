@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: '51FT84rYEYQ',
+        title: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 — 48분 연속재생',
+        full: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 | Under the Mistletoe Tonight 포함 연말·매장·파티 팝송',
+        meta: '48:19 · 길거리 캐럴 9곡 + Under the Mistletoe Tonight + 새 오리지널 캐럴 5곡 · 총 15곡 · 2초 크로스페이드 · 가사·번역 자막',
+        badge: '길거리 캐롤 · 15곡',
+        dur: '48:19',
+        kind: 'music',
+        thumb: 'track-street-carol-15-2026.jpg'
+      },
+      {
         id: 'SwRqUZ-Iquk',
         title: '토요일 밤, 눈 내리는 창가 미드나잇 로즈 피아노 & 웜 재즈 카페 1시간',
         full: '🌙 토요일 밤, 눈 내리는 창가 미드나잇 로즈 피아노 & 웜 재즈 카페 1시간 | 심야 독서·휴식 BGM 19곡 (고음질)',
