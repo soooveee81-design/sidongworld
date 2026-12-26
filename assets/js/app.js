@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'zaRtJ4SQMjs',
+        title: '별이 내려오는 밤의 동화 — 디즈니 감성 시네마틱 팝송 45분',
+        full: '✨ 별이 내려오는 밤의 동화 OST 팝송 45분 | 디즈니 감성 시네마틱 14곡 (고음질)',
+        meta: '45:29 · Suno 유료 4곡 + 오리지널 10곡 · 하프·첼레스타·그랜드 피아노·플루트·스트링 시네마틱 팝송 14곡 · 76~104 BPM · 가사·번역 자막',
+        badge: '동화 OST · FAIRYTALE',
+        dur: '45:29',
+        kind: 'music',
+        thumb: 'track-disney-fairytale-pm-45m.jpg'
+      },
+      {
         id: 'tnvgYmvt5KU',
         title: '동화 속 아침 카페 — 디즈니 OST 감성 따뜻한 미디엄 팝송 45분',
         full: '☀️ 동화 속 아침 카페 | 디즈니 OST 감성 따뜻한 미디엄 팝송 45분 (14곡 · 고음질)',
