@@ -254,12 +254,12 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
-        id: '51FT84rYEYQ',
+        id: 'lIXKLSSWQJY',
         title: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 — 48분 연속재생',
         full: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 | Under the Mistletoe Tonight 포함 연말·매장·파티 팝송',
-        meta: '48:19 · 길거리 캐럴 9곡 + Under the Mistletoe Tonight + 새 오리지널 캐럴 5곡 · 총 15곡 · 2초 크로스페이드 · 가사·번역 자막',
+        meta: '48:42 · 길거리 캐럴 9곡 + Under the Mistletoe Tonight + 새 오리지널 캐럴 5곡 · 총 15곡 · 2초 크로스페이드 · 가사·번역 자막',
         badge: '길거리 캐롤 · 15곡',
-        dur: '48:19',
+        dur: '48:42',
         kind: 'music',
         thumb: 'track-street-carol-15-2026.jpg'
       },
