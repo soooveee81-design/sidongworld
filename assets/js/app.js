@@ -264,12 +264,12 @@
         thumb: 'track-sunday-frost-harp-1h.jpg'
       },
       {
-        id: '_2hVEIL4Dw4',
+        id: 'N-W6d6VgG5c',
         title: '🌃 겨울밤, 비 젖은 도시의 네온 — 앰비언트 일렉트로니카 · 실험 음악 27분',
         full: '🌃 겨울밤, 비 젖은 도시의 네온 | 앰비언트 일렉트로니카 · 아날로그 신스·테르민 실험 음악 27분 (8곡)',
-        meta: '27:09 · 아날로그 신스·테르민·펠트 피아노·테이프 루프 실험 앰비언트 8곡 · 3초 크로스페이드',
+        meta: '27:03 · 아날로그 신스·테르민·펠트 피아노·테이프 루프 실험 앰비언트 8곡 · 3초 크로스페이드',
         badge: '일요일 실험 음악 · AMBIENT',
-        dur: '27:09',
+        dur: '27:03',
         kind: 'music',
         thumb: 'track-winter-neon-ambient-25m.jpg'
       },
