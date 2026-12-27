@@ -254,6 +254,26 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'SNoYKkKTZNg',
+        title: '❄️ 일요일 오후, 눈 그친 창가 유리 하프 & 첼레스타 카페 1시간 — 61분 연속재생',
+        full: '❄️ 일요일 오후, 눈 그친 창가 유리 하프 & 첼레스타 카페 1시간 | 늦은 주말 독서·휴식 BGM 19곡 (고음질)',
+        meta: '1:01:09 · 콘서트 하프·첼레스타·뮤직박스·글로켄슈필·플루트 연주곡 19곡 · 3초 크로스페이드',
+        badge: '일요일 오후 · WINTER HARP',
+        dur: '1:01:09',
+        kind: 'music',
+        thumb: 'track-sunday-frost-harp-1h.jpg'
+      },
+      {
+        id: '_2hVEIL4Dw4',
+        title: '🌃 겨울밤, 비 젖은 도시의 네온 — 앰비언트 일렉트로니카 · 실험 음악 27분',
+        full: '🌃 겨울밤, 비 젖은 도시의 네온 | 앰비언트 일렉트로니카 · 아날로그 신스·테르민 실험 음악 27분 (8곡)',
+        meta: '27:09 · 아날로그 신스·테르민·펠트 피아노·테이프 루프 실험 앰비언트 8곡 · 3초 크로스페이드',
+        badge: '일요일 실험 음악 · AMBIENT',
+        dur: '27:09',
+        kind: 'music',
+        thumb: 'track-winter-neon-ambient-25m.jpg'
+      },
+      {
         id: 'lIXKLSSWQJY',
         title: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 — 48분 연속재생',
         full: '🎄 길거리에 울려퍼지는 신나는 크리스마스 캐롤 15곡 | Under the Mistletoe Tonight 포함 연말·매장·파티 팝송',
