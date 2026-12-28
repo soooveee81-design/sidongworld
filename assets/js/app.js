@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'wuP97Rkiif4',
+        title: '🌙 네온 아래 둘만의 밤 — 끈적하고 섹시한 한국 R&B 팝 (Full Ver.)',
+        full: '🌙 네온 아래, 둘만의 밤 | 끈적하고 섹시한 한국 R&B 팝 (Full Ver.)',
+        meta: '3:52 · 한국 R&B 팝 · 82 BPM · 여성 보컬 · Suno 오리지널 · 수채화 일러스트 MV + 한국어 가사 자막',
+        badge: '한국 R&B 팝 · 82 BPM',
+        dur: '3:52',
+        kind: 'music',
+        thumb: 'track-neon-night-rnb-full.jpg'
+      },
+      {
         id: '5xAc7yIN_tQ',
         title: '💘 2027년, 사랑이 이루어질 것 같은 동화 같은 로맨틱 팝 — 42분 연속재생',
         full: '💘 2027년, 사랑이 이루어질 것 같은 동화 같은 로맨틱 팝 42분 | 새해의 설렘·러브 팝송 14곡 (고음질)',
