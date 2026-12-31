@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'Vc7tHGRGhTA',
+        title: '❄️ 겨울·새해 동화 팝송 42분 | 창가의 눈꽃·벽난로와 너·Happy New Year 11곡 (Full Album Vol.2)',
+        full: '❄️ 겨울·새해 동화 팝송 42분 | 창가의 눈꽃·벽난로와 너·Happy New Year 11곡 (Full Album Vol.2)',
+        meta: '41:13 · 겨울·새해 동화 팝송 Vol.2 · Suno 유료 마스터 11곡 · 창가의 눈꽃부터 사과나무 해먹까지 · 가사·번역 자막',
+        badge: '겨울·새해 동화 팝송 · Vol.2',
+        dur: '41:13',
+        kind: 'music',
+        thumb: 'track-winter-fairytale-pop-42m.jpg'
+      },
+      {
         id: 'mNWHbC9kXtY',
         title: '☕ 카페 배경음악 50분 | 새해 첫날 잔잔한 연주 12곡 — 가사 없는 포근한 카페 BGM (고음질)',
         full: '☕ 카페 배경음악 50분 | 새해 첫날 잔잔한 연주 12곡 — 가사 없는 포근한 카페 BGM (고음질)',
