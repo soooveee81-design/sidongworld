@@ -838,6 +838,49 @@ input[type="range"]::-moz-range-thumb{
   color:rgba(247,240,228,.5);
 }
 
+/* ── 6b. 재생목록 카드 ─────────────────────────────────── */
+.plcard{
+  display:flex;
+  align-items:center;
+  gap:1.15rem;
+  margin:1.1rem 0 0;
+  padding:.9rem;
+  border:1px solid rgba(243,180,107,.34);
+  border-radius:var(--radius);
+  background:linear-gradient(120deg, rgba(243,180,107,.13), rgba(26,19,39,.62));
+  color:var(--cream);
+  text-decoration:none;
+  transition:transform .25s var(--ease), border-color .2s, box-shadow .25s;
+}
+.plcard:hover{
+  transform:translateY(-2px);
+  border-color:rgba(243,180,107,.62);
+  box-shadow:var(--shadow-soft);
+}
+.plcard__art{
+  flex:0 0 auto;
+  width:min(42%, 360px);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.9);
+}
+.plcard__art img{ display:block; width:100%; height:auto; }
+.plcard__body{ display:flex; flex-direction:column; gap:.3rem; min-width:0; }
+.plcard__eyebrow{ font-size:.74rem; letter-spacing:.08em; color:var(--amber); }
+.plcard__title{
+  font-family:var(--serif);
+  font-size:clamp(1.08rem, 2vw, 1.5rem);
+  line-height:1.35;
+  color:#ffe0b0;
+}
+.plcard__desc{ font-size:.86rem; color:var(--cream-dim); }
+.plcard__cta{ margin-top:.35rem; font-size:.82rem; font-weight:600; color:#ffd9ad; }
+.plcard__cta::after{ content:" ↗"; }
+@media (max-width: 720px){
+  .plcard{ flex-direction:column; align-items:stretch; }
+  .plcard__art{ width:100%; }
+}
+
 /* ── 7. 트랙 목록 ──────────────────────────────────────── */
 .list-head{
   display:flex;
