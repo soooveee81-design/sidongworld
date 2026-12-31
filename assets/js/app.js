@@ -254,6 +254,16 @@
     /* 실제 업로드된 영상만 넣습니다. (유튜브 영상 ID) */
     var tracks = [
       {
+        id: 'AotpIBMd4-A',
+        title: '✨ 동화 팝송 43분 | 호수 아래 왕국·한밤의 가면무도회·달맞이꽃 용 11곡 (Full Album)',
+        full: '✨ 동화 팝송 43분 | 호수 아래 왕국·한밤의 가면무도회·달맞이꽃 용 11곡 (Full Album)',
+        meta: '43:00 · 2027 동화 팝송 풀앨범 11곡 · 전곡 Suno 유료 마스터 · 호수 아래 왕국부터 황금빛 건초더미까지 · 동화풍 수채화 11장 · 가사·번역 자막',
+        badge: '2027 동화 팝송 · 11곡',
+        dur: '43:00',
+        kind: 'music',
+        thumb: 'track-fairytale-pop-43m.jpg'
+      },
+      {
         id: 'Vc7tHGRGhTA',
         title: '❄️ 겨울·새해 동화 팝송 42분 | 창가의 눈꽃·벽난로와 너·Happy New Year 11곡 (Full Album Vol.2)',
         full: '❄️ 겨울·새해 동화 팝송 42분 | 창가의 눈꽃·벽난로와 너·Happy New Year 11곡 (Full Album Vol.2)',
